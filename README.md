@@ -22,7 +22,7 @@ This package is a **[unified][unified]** (**[recma][recma]**) plugin **that ensu
 
 ## When should I use this?
 
-If you want to import a React component dynamically into MDX, you should use **`recma-mdx-import-react`**, otherwise imported component throws an error **React/jsx/jsxs is null**. The **`recma-mdx-import-react`** ensures the runtime props `{React, jsx, jsxs, jsxDev, Fragment}` is available in the imported React components (as `runtimeProps`). You can set the [options](#Options) to define which runtime prop is going to be available.
+If you want to import a React component dynamically into MDX, you should use **`recma-mdx-import-react`**, otherwise imported component throws an error **React/jsx/jsxs is null**. **`recma-mdx-import-react`** ensures the runtime props `{React, jsx, jsxs, jsxDev, Fragment}` is available in the imported React components (as `runtimeProps`). You can set the [options](#Options) to define which runtime prop is going to be available.
 
 It is a fix for the issues
  * https://github.com/vercel/next.js/issues/76395
