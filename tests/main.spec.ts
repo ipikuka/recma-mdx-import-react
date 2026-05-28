@@ -1,7 +1,7 @@
 import { compile } from "@mdx-js/mdx";
 import dedent from "dedent";
 
-import recmaMdxImportReact, { type ImportReactOptions } from "../src";
+import recmaMdxImportReact, { type ImportReactOptions } from "../src/index.js";
 
 describe("recmaMdxImportReact", () => {
   // ******************************************
