@@ -388,7 +388,7 @@ describe("recmaMdxImportReact", () => {
     expect(String(compiledSource)).toMatchInlineSnapshot(`
       ""use strict";
       const React = arguments[0].React;
-      const {Fragment: _Fragment, jsx: _jsx, jsxs: _jsxs, jsxDev: _jsxDev} = arguments[0];
+      const {Fragment: _Fragment, jsx: _jsx, jsxs: _jsxs, jsxDEV: _jsxDEV} = arguments[0];
       const _importMetaUrl = arguments[0].baseUrl;
       if (!_importMetaUrl) throw new Error("Unexpected missing \`options.baseUrl\` needed to support \`export … from\`, \`import\`, or \`import.meta.url\` when generating \`function-body\`");
       const {default: Test} = await import(_resolveDynamicMdxSpecifier("./context/Test.mjs"));
@@ -404,7 +404,7 @@ describe("recmaMdxImportReact", () => {
             runtimeProps: {
               React,
               Fragment: _Fragment,
-              jsxDev: _jsxDev
+              jsxDEV: _jsxDEV
             },
             source: "Hi"
           })]
@@ -452,7 +452,7 @@ describe("recmaMdxImportReact", () => {
     });
 
     expect(String(compiledSource)).toContain(dedent`
-      const {jsx: _jsx, Fragment: _Fragment, jsxs: _jsxs, jsxDev: _jsxDev} = arguments[0];
+      const {jsx: _jsx, Fragment: _Fragment, jsxs: _jsxs, jsxDEV: _jsxDEV} = arguments[0];
     `);
   });
 
@@ -476,6 +476,27 @@ describe("recmaMdxImportReact", () => {
     expect(String(compiledSource)).toContain(dedent`
       const {jsxDEV: _jsxDEV, Fragment: _Fragment, jsx: _jsx, jsxs: _jsxs} = arguments[0];
     `);
+  });
+
+  // ******************************************
+  test("should not declare jsxDEV twice when development is true", async () => {
+    const compiledSource = await compile(`import Test from "./context/Test.mjs"\n\n<Test />`, {
+      outputFormat: "function-body",
+      development: true,
+      recmaPlugins: [
+        [
+          recmaMdxImportReact,
+          {
+            runtimeProps: ["jsx-dev-runtime"],
+          } satisfies ImportReactOptions,
+        ],
+      ],
+    });
+
+    expect(String(compiledSource)).toContain(dedent`
+      const {jsxDEV: _jsxDEV, Fragment: _Fragment} = arguments[0];
+    `);
+    expect(String(compiledSource)).toContain("jsxDEV: _jsxDEV\n");
   });
 
   // ******************************************

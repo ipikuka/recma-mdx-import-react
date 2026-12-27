@@ -13,12 +13,12 @@ const DEFAULT_SETTINGS: ImportReactOptions = {
 };
 
 const JSXRUNTIME = ["Fragment", "jsx", "jsxs"];
-const JSXDEVRUNTIME = ["Fragment", "jsxDev"];
+const JSXDEVRUNTIME = ["Fragment", "jsxDEV"];
 const MAP_OF_JSXRUNTIME = {
   Fragment: "_Fragment",
   jsx: "_jsx",
   jsxs: "_jsxs",
-  jsxDev: "_jsxDev",
+  jsxDEV: "_jsxDEV",
 };
 
 /**
